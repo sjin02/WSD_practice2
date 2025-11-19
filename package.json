@@ -1,0 +1,28 @@
+{
+  "name": "practice2",
+  "version": "1.0.0",
+  "description": "웹서비스설계과제용",
+  "keywords": [
+    "CRUD"
+  ],
+  "homepage": "https://github.com/sjin02/WSD_practice2#readme",
+  "bugs": {
+    "url": "https://github.com/sjin02/WSD_practice2/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sjin02/WSD_practice2.git"
+  },
+  "license": "ISC",
+  "author": "sjk",
+  "type": "express",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "nodemon": "^3.1.11"
+  }
+}

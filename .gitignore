@@ -1,0 +1,13 @@
+# node
+node_modules/
+npm-debug.log*
+
+
+# 환경 변수 / 민감 정보
+.env
+.env.local
+.env.*.local
+
+# OS/에디터별 잡파일
+.vscode/
+.idea/
