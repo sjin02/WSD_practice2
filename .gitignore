@@ -4,9 +4,10 @@ npm-debug.log*
 
 
 # 환경 변수 / 민감 정보
-.env
-.env.local
-.env.*.local
+# .env
+# .env.local
+# .env.*.local
+#### 원래 gitignore에 포함시켜야 하나 503에러 테스트 과제용 SERVER_MAINTENANCE 변수를 보이기 위해 주석처리함
 
 # OS/에디터별 잡파일
 .vscode/
