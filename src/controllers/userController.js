@@ -1,3 +1,5 @@
+const bcrypt = require("bcrypt");
+
 //메모리 임시저장
 let users = [];
 let userIdCounter = 1;
@@ -5,14 +7,60 @@ let userIdCounter = 1;
 //GET
 //모든 사용자 조회
 const getAllUsers = (req, res) => {
-  res.success(users);
+  return res.success({ users }, 200);
 };
 
 //POST
 //사용자 생성
-const createUser = (req, res) => {
-  const { name, email } = req.body;
-  const newUser = { id: userIdCounter++, name, email };
+const createUser = async (req, res) => {
+  const { name, email, password } = req.body;
+  if (!name || !email || !password) {
+    return res.fail("이름, 이메일, 패스워드를 작성해주세요.", 400, "MISSING_FIELDS");
+  }
+  const hashedPassword = await bcrypt.hash(password, 10);
+  const newUser = {
+    id: userIdCounter++,
+    name,
+    email,
+    password: hashedPassword
+  };
   users.push(newUser);
-  res.success(newUser, 201);
+  return res.success(newUser, 201);
+};
+
+//PUT
+//사용자 정보 수정
+const updateUser = async (req, res) => {
+  const userId = Number(req.params.id); // id 숫자형으로 변환
+  const { name, email, password } = req.body;
+  const user = users.find(u => u.id === userId);
+  if (!user) {
+    return res.fail("사용자를 찾을 수 없습니다.", 404, "USER_NOT_FOUND");
+  }
+  if (name) user.name = name;
+  if (email) user.email = email;
+  if (password) user.password = await bcrypt.hash(password, 10);
+  return res.success(user, 200);
+};
+
+
+//DELETE
+//사용자 삭제
+const deleteUser = (req, res) => {
+  const userId = Number(req.params.id); // id 숫자형으로 변환
+  const exists = users.find(u => u.id === userId);
+  if (!exists) {
+    return res.fail("사용자를 찾을 수 없습니다.", 404, "USER_NOT_FOUND");
+  }
+  users = users.filter(u => u.id !== userId);
+  return res.success({ message: "사용자가 삭제되었습니다." }, 200);
+};
+
+
+
+module.exports = {
+  getAllUsers,
+  createUser,
+  updateUser,
+  deleteUser
 };

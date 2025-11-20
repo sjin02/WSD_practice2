@@ -4,6 +4,8 @@ const router = express.Router();
 const userController = require('../controllers/userController');
 const bookController = require('../controllers/bookController');
 
+console.log('userController:', userController);
+console.log('bookController:', bookController);
 //GET
 //사용자 목록 조회
 router.get('/users', userController.getAllUsers);
