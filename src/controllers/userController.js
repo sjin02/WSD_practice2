@@ -7,6 +7,9 @@ let userIdCounter = 1;
 //GET
 //모든 사용자 조회
 const getAllUsers = (req, res) => {
+  if (users.length === 0) {
+    return res.fail("등록된 사용자가 없습니다.", 404, "NO_USERS");
+  }
   return res.success({ users }, 200);
 };
 
@@ -16,6 +19,9 @@ const createUser = async (req, res) => {
   const { name, email, password } = req.body;
   if (!name || !email || !password) {
     return res.fail("이름, 이메일, 패스워드를 작성해주세요.", 400, "MISSING_FIELDS");
+  }
+  if (users.find(u => u.email === email)) {
+    return res.fail("이미 존재하는 이메일입니다.", 409, "EMAIL_EXISTS");
   }
   const hashedPassword = await bcrypt.hash(password, 10);
   const newUser = {
