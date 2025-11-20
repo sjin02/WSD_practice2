@@ -18,7 +18,7 @@ router.post('/books', bookController.createBook);
 
 //PUT
 //사용자 정보 수정
-router.put('/users/:id', conuserControllertroller.updateUser);
+router.put('/users/:id', userController.updateUser);
 //책 정보 수정
 router.put('/books/:id', bookController.updateBook);
 

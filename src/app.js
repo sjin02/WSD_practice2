@@ -10,14 +10,14 @@ app.use(methodOverride('_method'));
 
 // 응답 미들웨어 설정
 app.use(require('./middlewares/response'));
-
+app.use(require('./middlewares/log'));
 // 기본 라우트
-app.get('/', (req, res) => {
-  res.send('Hello, World!');
-});
+// app.get('/', (req, res) => {
+//   res.send('임시');
+// });
 
 // 라우트 설정
-app.use('/user', require('./routes/Routes'));
+app.use('/', require('./routes/Routes'));
 
 
 module.exports = app;
