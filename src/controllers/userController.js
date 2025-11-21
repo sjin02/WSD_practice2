@@ -26,7 +26,7 @@ const getAllUsers = (req, res) => {
 
 //POST
 //사용자 생성
-const createUser = async (req, res) => {
+const createUser = async (req, res, next) => {
   try{
     const { name, email, password } = req.body;
     if (!name || !email || !password) {
@@ -51,7 +51,7 @@ const createUser = async (req, res) => {
 
 //PUT
 //사용자 정보 수정
-const updateUser = async (req, res) => {
+const updateUser = async (req, res, next) => {
   try {
     const userId = Number(req.params.id); // id 숫자형으로 변환
     const { name, email, password } = req.body;
@@ -59,6 +59,13 @@ const updateUser = async (req, res) => {
     if (!user) {
       return res.fail("사용자를 찾을 수 없습니다.", 404, "USER_NOT_FOUND");
     }
+    if (email !== undefined) {
+      const emailExists = users.find(u => u.email === email && u.id !== userId);
+      if (emailExists) {
+        return res.fail("이미 존재하는 이메일입니다.", 409, "EMAIL_EXISTS");
+      }
+    }
+
     if (name) user.name = name;
     if (email) user.email = email;
     if (password) user.password = await bcrypt.hash(password, 10);
@@ -71,7 +78,7 @@ const updateUser = async (req, res) => {
 
 //DELETE
 //사용자 삭제
-const deleteUser = (req, res) => {
+const deleteUser = (req, res, next) => {
   try {
     const userId = Number(req.params.id); // id 숫자형으로 변환
     const exists = users.find(u => u.id === userId);

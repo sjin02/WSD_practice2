@@ -24,7 +24,7 @@ const getAllBooks = (req, res) => {
 
 //POST
 //책 생성
-const createBook = (req, res) => {
+const createBook = (req, res, next) => {
   try {
     const { title, author, summary, price } = req.body;
     if (!title || price == null) {
@@ -46,7 +46,7 @@ const createBook = (req, res) => {
 
 //PUT
 //책 정보 수정
-const updateBook = (req, res) => {
+const updateBook = (req, res, next) => {
   try{
     const bookId = Number(req.params.id);
     const { title, author, summary, price } = req.body;
@@ -66,7 +66,7 @@ const updateBook = (req, res) => {
 
 //DELETE
 //책 삭제
-const deleteBook = (req, res) => { 
+const deleteBook = (req, res, next) => { 
   try {
     const bookId = Number(req.params.id);
     const exists = books.find(b => b.id === bookId);
