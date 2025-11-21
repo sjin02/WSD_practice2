@@ -1,7 +1,5 @@
 # Bookstore Web Service
 
-## 개요
-
 이 프로젝트는 Node.js와 Express 프레임워크 기반의 간단한 서점 웹서비스 RESTful API 설계 과제입니다.
 
 ---
