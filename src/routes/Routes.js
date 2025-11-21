@@ -28,13 +28,5 @@ router.delete('/users/:id', userController.deleteUser);
 //책 삭제
 router.delete('/books/:id', bookController.deleteBook);
 
-//500 에러 발생 테스트용 라우트
-router.get('/error', (req, res, next) => {
-  try {
-    throw new Error("테스트용 강제 에러 발생");
-  } catch (error) {
-    next(error); 
-  }
-});
 
 module.exports = router;
