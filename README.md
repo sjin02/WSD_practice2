@@ -1,6 +1,7 @@
 # Bookstore Web Service
 
 이 프로젝트는 Node.js와 Express 프레임워크 기반의 간단한 서점 웹서비스 RESTful API 설계 과제입니다.
+!! .env파일은 503오류 확인을 위해 git에 업로드하였습니다.
 
 ---
 
